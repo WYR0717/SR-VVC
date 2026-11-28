@@ -2,8 +2,6 @@
 
 Research companion for inverter-based voltage control on the **322-bus MAPDN distribution feeder**.
 
-**中文简介**　本仓库提供 322 节点配电网电压控制实验的运行环境、代码包和复现说明。
-
 [Experiments](#experimental-setup) · [Archives](#release-assets) · [Quick start](#quick-start-on-windows)
 
 ## Experimental setup
@@ -23,7 +21,7 @@ Two metrics capture different aspects of voltage regulation. The **controllable-
 
 | File | Contents | Needed for |
 | --- | --- | --- |
-| `SR-VVC-github-source.zip.gpg` | Controller, simulator, evaluation scripts, pinned environments, and window manifests | All runs |
+| [`SR-VVC-github-source.zip.gpg`](./SR-VVC-github-source.zip.gpg) | Controller, simulator, evaluation scripts, pinned environments, and window manifests | All runs |
 | `SR-VVC-policy-checkpoints.zip.gpg` | 30 trained policy checkpoints, completion records, and policy configurations | Frozen learning baselines only |
 
 The MAPDN maintainers distribute the feeder model and PV/load profiles separately. The archive passphrase is shared separately with authorized users.

@@ -1,8 +1,34 @@
 # SR-VVC · State-Routed Volt/VAR Control
 
-Research companion for inverter-based voltage control on the **322-bus MAPDN distribution feeder**.
+Research companion for inverter-based voltage control on the **322-bus MAPDN distribution feeder**. The experiments measure how often the entire feeder stays within voltage limits, how far violations spread across buses, and how long each dispatch takes.
 
-[Experiments](#experimental-setup) · [Archives](#release-assets) · [Quick start](#quick-start-on-windows)
+[Results](#selected-results) · [Summary data](data/) · [Experimental setup](#experimental-setup) · [Encrypted archives](#release-assets) · [Quick start](#quick-start-on-windows)
+
+## Selected results
+
+### How often did every bus stay within limits?
+
+Across 30 stress-enriched validation windows, SR-VVC kept all 322 buses within 0.95–1.05 p.u. on **14,222 of 14,370 dispatches (98.970%)**. Iterative sensitivity LP reached 98.935% and AC optimal power flow (AC OPF) reached 98.838%. The margin over AC OPF was 19 dispatches. AC OPF had a lower overall fraction of violating bus–steps (0.0617% versus 0.1143%) and lower mean line loss (0.1155 versus 0.1341 MW). On the separate ten-window random test, SR-VVC and AC OPF both achieved full compliance on all 4,790 dispatches.
+
+<img src="figures/feeder-compliance.png" width="640" alt="Full-feeder compliance across controllers. Each learning policy is shown under its native and shared execution settings.">
+
+The paired markers show how the same learning policies performed with native and shared execution. Each of the six policy families uses five trained checkpoints. [Validation results by controller](data/validation.csv)
+
+### How long did a dispatch take?
+
+Mean end-to-end latency on one CPU thread was **418.8 ms for SR-VVC**, 439.2 ms for iterative sensitivity LP, and 935.1 ms for AC OPF. The horizontal axis uses 1,407 timed dispatches per controller across three windows after warm-up. The vertical axis uses compliance across all 30 validation windows.
+
+<img src="figures/dispatch-latency.png" width="640" alt="Single-thread dispatch latency against 30-window compliance for SR-VVC, its predecessor, iterative sensitivity LP, and AC OPF.">
+
+Each horizontal segment connects the median (left tick) to the mean (filled marker). [Mean, median, and 95th-percentile latency](data/latency.csv)
+
+### How far did voltage violations spread?
+
+With the overvoltage screen held fixed, switching from peak-first to peak-capped aggregate recovery reduced the total number of violating bus–steps from **10,144 to 5,287 (47.9% fewer)** across the 30 validation windows. It added five fully compliant dispatches. Most of the benefit was therefore in how many buses remained outside the band during a violation. [Paired component results](data/ablation.csv)
+
+<img src="figures/day840-voltage-profile.png" width="640" alt="Post-dispatch voltages at 322 buses ordered by zone for two controllers replayed from the same state on day 840, step 197.">
+
+At step 197 on start day 840, the two controllers received the same feeder state. The peak-first recovery variant left 207 buses below the lower limit and 12 above the upper limit. SR-VVC left **24 below and 18 above**, reducing the total from 219 to 42. The largest upper-limit excursion increased from 0.02652 to 0.03321 p.u. [Matched-state replay counts](data/day840-replay.csv)
 
 ## Experimental setup
 
@@ -13,7 +39,7 @@ Research companion for inverter-based voltage control on the **322-bus MAPDN dis
 | Physical comparators | Iterative Volt/VAR droop, iterative voltage-sensitivity linear programming, and AC optimal power flow |
 | Frozen learning baselines | COMA, MATD3, MADDPG, and three constrained MAPPO-based variants (FOCOPS-style, IPO-style, MACPO-style). Each has five independently trained checkpoints. |
 
-Two metrics capture different aspects of voltage regulation. The **controllable-step ratio** counts a dispatch as compliant only when every bus is within limits. **Violating bus–steps** count each bus outside the band at each dispatch. A controller can therefore reduce the number of affected buses even when a dispatch still misses full-feeder compliance. The runner also records voltage extremes, active line losses, inverter reactive loading, and AC power-flow calls.
+The **controllable-step ratio (CR)** is the fraction of dispatches in which every bus is within limits. One **violating bus–step** is one bus outside the limits at one dispatch. The runner also records voltage extremes, active line losses, inverter reactive loading, and AC power-flow calls. [Summary files, units, and evaluation panels](data/README.md)
 
 ## Release assets
 

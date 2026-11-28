@@ -1,0 +1,7 @@
+validation_windows,controller,dispatches,compliant_dispatches,cr_pct,violating_bus_steps
+30,Predecessor,14370,14017,97.543,10664
+30,Screened overvoltage,14370,14217,98.935,10144
+30,SR-VVC,14370,14222,98.970,5287
+26,Predecessor,12454,12235,98.242,5529
+26,Screened overvoltage,12454,12379,99.398,4371
+26,SR-VVC,12454,12380,99.406,2069
